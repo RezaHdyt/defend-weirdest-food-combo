@@ -23,7 +23,9 @@ try {
   process.exit(1);
 }
 
-// Gate: 1-199 Unicode code points, not only whitespace.
+// Gate: 1-199 Unicode code points, not only whitespace, and at least
+// 3 whitespace-separated words — a one-line defence must actually argue
+// its case, not be a bare phrase or a lone combo name.
 const length = [...text].length;
 if (length < 1 || length > 199) {
   console.error(
@@ -33,6 +35,13 @@ if (length < 1 || length > 199) {
 }
 if (text.trim().length === 0) {
   console.error("error: entry.txt must not be only whitespace");
+  process.exit(1);
+}
+const wordCount = text.trim().split(/\s+/).length;
+if (wordCount < 3) {
+  console.error(
+    `error: entry.txt must contain at least 3 words, got ${wordCount}`,
+  );
   process.exit(1);
 }
 
